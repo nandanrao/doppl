@@ -1,0 +1,85 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "doppl"
+version = "0.1.0.dev0"
+description = "LLM-based digital-twin survey simulation with built-in benchmarking"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [{ name = "doppl contributors" }]
+keywords = ["llm", "survey", "simulation", "digital-twin", "benchmarking"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "litellm>=1.50",
+    "diskcache>=5.6",
+    "instructor>=1.5",
+    "pydantic>=2.6",
+    "pandas>=2.1",
+    "pyarrow>=15",
+    "pyyaml>=6",
+    "tqdm>=4.66",
+    "tenacity>=8.2",
+]
+
+[project.optional-dependencies]
+examples = [
+    "datasets>=2.20",
+]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+    "pytest-mock>=3.12",
+    "pytest-cov>=5",
+    "ruff>=0.5",
+    "ty>=0.0.1",
+]
+
+[project.scripts]
+doppl = "doppl.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/doppl"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    "e2e: end-to-end tests that exercise the full Quick Example (skipped by default)",
+    "slow: tests that take more than a couple of seconds",
+]
+
+[tool.coverage.run]
+source = ["doppl"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = [
+    "raise NotImplementedError",
+    "if TYPE_CHECKING:",
+    "\\.\\.\\.",
+]
+
+[tool.ty.src]
+include = ["src"]
+
+[tool.ty.rules]
+# ty is in beta; keep the ruleset minimal and expand once it stabilises.

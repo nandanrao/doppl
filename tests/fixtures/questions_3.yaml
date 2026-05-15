@@ -1,0 +1,34 @@
+questions:
+  - id: q_vote
+    kind: multiple_choice
+    text: "In the last election, did you vote for candidate A or B?"
+    options:
+      - {code: A, label: "Candidate A"}
+      - {code: B, label: "Candidate B"}
+      - {code: N, label: "Did not vote"}
+    coding_rule:
+      binary_codes: [A]
+
+  - id: q_trust
+    kind: likert
+    text: "Most people can be trusted."
+    scale:
+      - {code: "1", label: "Strongly disagree"}
+      - {code: "2", label: "Disagree"}
+      - {code: "3", label: "Neutral"}
+      - {code: "4", label: "Agree"}
+      - {code: "5", label: "Strongly agree"}
+    coding_rule:
+      reverse: true
+      scale_max: 6
+
+  - id: q_income
+    kind: numeric
+    text: "What is your annual household income (USD)?"
+    min: 0
+    max: 1000000
+    unit: USD
+    coding_rule:
+      continuous: true
+      min: 0
+      max: 250000
