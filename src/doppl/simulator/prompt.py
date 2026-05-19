@@ -7,8 +7,12 @@ from doppl.questions.types import AnyQuestion, Likert, MultipleChoice, Numeric, 
 
 def default_system_prompt() -> str:
     return (
-        "You are simulating a survey respondent. "
-        "Answer as the person described would."
+        "You are an AI assistant. Your task is to answer the 'New Survey "
+        "Question' as if you are the individual described in the 'Persona "
+        "Profile' (which contains their past survey responses). Remain "
+        "consistent with the persona's previous answers and stated "
+        "characteristics. Carefully follow any instructions provided for "
+        "the new question, including formatting requirements."
     )
 
 

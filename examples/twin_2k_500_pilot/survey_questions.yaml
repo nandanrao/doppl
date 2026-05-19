@@ -1,0 +1,224 @@
+# 20 outcome questions from Appendix B of SSRN_09152025.tex (JMR submission).
+# Wording is verbatim from the paper. Section headers below mirror the paper's
+# domain grouping but are comments only — domain is an analysis concern, not a
+# library field. Join `question_id` against your own domain table downstream.
+#
+# Coding rules (binary_codes / continuous bounds) are intentionally absent —
+# the v0.1 library doesn't score, and the right coding for some of these
+# (e.g. agree-direction collapse, three-way trust) is an analysis-time
+# decision. Add `coding_rule:` blocks when wiring up evaluation.
+#
+# "Don't know" is preserved as a real option because respondents (and twins)
+# may choose it; drop it from analysis numerators downstream.
+
+questions:
+
+  # ===== Socioeconomic Status (SES) =====
+
+  - id: household_business
+    kind: multiple_choice
+    text: "Do you or anyone in your household have a business or a farm?"
+    options:
+      - {code: A, label: "Yes"}
+      - {code: B, label: "No"}
+      - {code: DK, label: "Don't know"}
+
+  - id: current_enrollment
+    kind: multiple_choice
+    text: "Last week, were you enrolled in a high school, college, or university (either full-time or part-time)?"
+    options:
+      - {code: A, label: "Yes"}
+      - {code: B, label: "No"}
+
+  - id: any_work_last_week
+    kind: multiple_choice
+    text: "Last week, did you do any work for either pay or profit?"
+    options:
+      - {code: A, label: "Yes"}
+      - {code: B, label: "No"}
+      - {code: C, label: "Retired"}
+      - {code: D, label: "Disabled"}
+      - {code: E, label: "Unable to work"}
+
+  # ===== Attitudes on Social Issues =====
+
+  - id: family_life_women_work
+    kind: multiple_choice
+    text: "\"All in all, family life suffers when the woman has a full-time job.\""
+    options:
+      - {code: A, label: "Strongly agree"}
+      - {code: B, label: "Agree"}
+      - {code: C, label: "Neither agree nor disagree"}
+      - {code: D, label: "Disagree"}
+      - {code: E, label: "Strongly disagree"}
+      - {code: DK, label: "Don't know"}
+
+  - id: affirmative_action_preferences
+    kind: multiple_choice
+    text: "Preferential hiring and promotion of Black people because of past discrimination."
+    options:
+      - {code: A, label: "Strongly favor"}
+      - {code: B, label: "Favor"}
+      - {code: C, label: "Oppose"}
+      - {code: D, label: "Strongly oppose"}
+      - {code: DK, label: "Don't know"}
+
+  - id: immigrants_job_competition
+    kind: multiple_choice
+    text: "\"Immigrants take jobs away from people who were born in America.\""
+    options:
+      - {code: A, label: "Strongly agree"}
+      - {code: B, label: "Agree"}
+      - {code: C, label: "Neither agree nor disagree"}
+      - {code: D, label: "Disagree"}
+      - {code: E, label: "Strongly disagree"}
+      - {code: DK, label: "Don't know"}
+
+  # ===== Internet Use =====
+
+  - id: web_hours_per_week
+    kind: numeric
+    text: "Not counting e-mail, about how many hours per week do you use the Web (including browsing, social media, streaming, chat, online conferencing)?"
+    min: 0
+    max: 168
+    unit: hours
+
+  - id: health_info_online_frequency
+    kind: multiple_choice
+    text: "During the past 12 months, how often did you use the internet to look for health or medical information for yourself or someone else?"
+    options:
+      - {code: A, label: "Several times a day"}
+      - {code: B, label: "Once a day"}
+      - {code: C, label: "Several times a week"}
+      - {code: D, label: "Several times a month"}
+      - {code: E, label: "Several times a year"}
+      - {code: F, label: "Never or almost never"}
+      - {code: DK, label: "Don't know"}
+
+  # ===== Privacy Concerns =====
+
+  - id: company_data_concern
+    kind: multiple_choice
+    text: "How concerned are you about how companies use the data they collect online about you?"
+    options:
+      - {code: A, label: "Very concerned"}
+      - {code: B, label: "Somewhat concerned"}
+      - {code: C, label: "Not too concerned"}
+      - {code: D, label: "Not at all concerned"}
+      - {code: DK, label: "Don't know"}
+
+  - id: tiktok_ban_support
+    kind: multiple_choice
+    text: |-
+      There are worries that the Chinese government could access personal information from American users of TikTok, a social media platform owned by the Chinese company ByteDance. To address these concerns, the U.S. government has recently passed a new law. It requires ByteDance to sell its part of TikTok within a year or else the platform might be banned in the U.S.
+
+      Do you agree or disagree with the decision to potentially ban TikTok in the U.S. if its Chinese owner does not sell its stake within the next year?
+    options:
+      - {code: A, label: "Strongly agree"}
+      - {code: B, label: "Agree"}
+      - {code: C, label: "Neither agree nor disagree"}
+      - {code: D, label: "Disagree"}
+      - {code: E, label: "Strongly disagree"}
+      - {code: DK, label: "Don't know"}
+
+  # ===== Trust =====
+
+  - id: interpersonal_trust
+    kind: multiple_choice
+    text: "Generally speaking, would you say that most people can be trusted, or that you can't be too careful?"
+    options:
+      - {code: A, label: "Can trust"}
+      - {code: B, label: "Can't be too careful"}
+      - {code: C, label: "Depends"}
+      - {code: DK, label: "Don't know"}
+
+  - id: confidence_major_companies
+    kind: multiple_choice
+    text: "As far as the people running major companies in this country are concerned, how much confidence do you have in them?"
+    options:
+      - {code: A, label: "A great deal"}
+      - {code: B, label: "Only some"}
+      - {code: C, label: "Hardly any"}
+      - {code: DK, label: "Don't know"}
+
+  - id: confidence_press
+    kind: multiple_choice
+    text: "As far as the people running the press in this country are concerned, how much confidence do you have in them?"
+    options:
+      - {code: A, label: "A great deal"}
+      - {code: B, label: "Only some"}
+      - {code: C, label: "Hardly any"}
+      - {code: DK, label: "Don't know"}
+
+  # ===== Life Satisfaction / Perceptions =====
+
+  - id: self_rated_health
+    kind: multiple_choice
+    text: "Would you say your own health, in general, is:"
+    options:
+      - {code: A, label: "Excellent"}
+      - {code: B, label: "Good"}
+      - {code: C, label: "Fair"}
+      - {code: D, label: "Poor"}
+      - {code: DK, label: "Don't know"}
+
+  - id: poorer_service_frequency
+    kind: multiple_choice
+    text: "In your day-to-day life, how often do you receive poorer service than other people at restaurants or stores?"
+    options:
+      - {code: A, label: "Almost every day"}
+      - {code: B, label: "At least once a week"}
+      - {code: C, label: "A few times a month"}
+      - {code: D, label: "A few times a year"}
+      - {code: E, label: "Less than once a year"}
+      - {code: F, label: "Never"}
+      - {code: DK, label: "Don't know"}
+
+  - id: financial_satisfaction
+    kind: multiple_choice
+    text: "How satisfied are you with your present financial situation?"
+    options:
+      - {code: A, label: "Pretty well satisfied"}
+      - {code: B, label: "More or less satisfied"}
+      - {code: C, label: "Not satisfied at all"}
+      - {code: DK, label: "Don't know"}
+
+  - id: layoff_likelihood_12mo
+    kind: multiple_choice
+    text: "Thinking about the next 12 months, how likely is it that you will lose your job or be laid off?"
+    options:
+      - {code: A, label: "Very likely"}
+      - {code: B, label: "Fairly likely"}
+      - {code: C, label: "Not too likely"}
+      - {code: D, label: "Not at all likely"}
+      - {code: DK, label: "Don't know"}
+
+  # ===== Past Voting Behavior =====
+
+  - id: voted_2020
+    kind: multiple_choice
+    text: "Do you remember for sure whether or not you voted in the 2020 presidential election?"
+    options:
+      - {code: A, label: "Voted"}
+      - {code: B, label: "Did not vote"}
+      - {code: C, label: "Ineligible"}
+      - {code: DK, label: "Don't know / Can't remember"}
+
+  - id: vote_choice_2020
+    kind: multiple_choice
+    text: "In the 2020 presidential election, did you vote for:"
+    options:
+      - {code: A, label: "Joe Biden"}
+      - {code: B, label: "Donald Trump"}
+      - {code: C, label: "Other candidate"}
+      - {code: D, label: "Didn't vote for president"}
+      - {code: DK, label: "Don't know / Can't remember"}
+
+  - id: hypothetical_2020_choice
+    kind: multiple_choice
+    text: "If you had voted in 2020, who would you have voted for?"
+    options:
+      - {code: A, label: "Joe Biden"}
+      - {code: B, label: "Donald Trump"}
+      - {code: C, label: "Other"}
+      - {code: DK, label: "Don't know / Can't remember"}

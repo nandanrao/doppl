@@ -50,9 +50,42 @@ A run-reproducibility manifest is written to `{cache_dir}/manifest.json`
 (library version, model, prompt-template hash, persona-formatter name,
 question-bank hash, total cost, total prompt/completion tokens).
 
+## Experimental: per-question confidence
+
+`doppl.confidence.Confidence` adds a cosine-similarity confidence
+score for each target question by comparing its embedding against a
+shared base of prior survey questions. Pass one config (or a list of
+configs to compare aggregators / k values side-by-side) to the
+simulator:
+
+```python
+from doppl.confidence import Confidence
+
+confidence = Confidence(
+    model="openai/text-embedding-3-small",
+    base=[...],          # list[str] of prior question texts
+    k=5,
+    aggregator="topk_mean",
+)
+df = Simulator(model=..., confidence=confidence).run(personas, questions)
+# df gains `confidence_score`, `top_k_neighbors` columns.
+```
+
+The library code is in place; the validation harness that gates this
+from becoming top-level public API is blocked on the Twin-2K-500
+loader. Until that runs and clears the acceptance threshold, import
+from `doppl.confidence` and treat it as experimental — see
+[`docs/confidence.md`](docs/confidence.md) for the design, the
+acceptance gate, and recorded limitations,
+[`examples/confidence_twin2k_demo/`](examples/confidence_twin2k_demo/)
+for a runnable smoke demo, and
+[`examples/confidence_validation/`](examples/confidence_validation/)
+for the harness stub.
+
 ## More docs
 
 - [`docs/full_pass_handoff.md`](docs/full_pass_handoff.md) — current status, working examples, cost numbers, and the ordered checklist of what's still missing to run a paper-grade Twin-2K-500 pass.
+- [`docs/confidence.md`](docs/confidence.md) — design and v0 usage for the experimental confidence scorer.
 - [`examples/quickstart/`](examples/quickstart/) — 3 inline personas × 3 questions; smallest possible end-to-end run.
 - [`examples/twin_2k_500_pilot/`](examples/twin_2k_500_pilot/) — 10 random personas pulled live from HuggingFace.
 - [`examples/repro_10/`](examples/repro_10/) — smallest reproducible run (10 personas × the 20-Q paper bank), writes CSV.
